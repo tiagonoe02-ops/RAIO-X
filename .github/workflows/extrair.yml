@@ -1,0 +1,31 @@
+name: Preparar projeto RAIO-X
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Extrair projeto
+        run: |
+          unzip -o RAIO-X-Fase-1.zip -d /tmp/raiox
+          cp -a /tmp/raiox/RAIO-X/. .
+
+      - name: Guardar ficheiros extraídos
+        run: |
+          rm RAIO-X-Fase-1.zip
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Adicionar estrutura do projeto RAIO-X" || exit 0
+          git push
