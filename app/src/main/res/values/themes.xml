@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.RaioX" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:statusBarColor">@color/raiox_void</item>
+        <item name="android:navigationBarColor">@color/raiox_void</item>
+        <item name="android:windowBackground">@color/raiox_void</item>
+        <item name="android:colorAccent">@color/raiox_green</item>
+    </style>
+</resources>
